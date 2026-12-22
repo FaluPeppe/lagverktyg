@@ -3,11 +3,14 @@
 Gemensam logik för Spelarstatus ledarapp och Poängräknarapp. Kopplas in som
 git submodule.
 
-**Regler:** ingen DOM, inga serveranrop, inga adresser, nycklar eller
+**Regler:** inga skärmar (webbläsarens ljud och skärmlås går bra), inga serveranrop, inga adresser, nycklar eller
 spelaruppgifter. Varje app sköter själv hämtning, sparande och skärmar.
 
 - `lagindelning.js`: fördelar spelare i lag (slump, jämnt efter t.ex.
   position, eller hålla ihop dem).
+- `nedrakning.js`: nedräkning som går rätt även i bakgrunden.
+- `signal.js`: ljud och vibration.
+- `skarmvakt.js`: håller skärmen tänd.
 
 Testa med `npm test`.
 
