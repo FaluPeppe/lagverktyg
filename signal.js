@@ -10,10 +10,18 @@ export function forberedLjud() {
   } catch (fel) { /* ljud är en bonus */ }
 }
 
-export function signalera() {
-  try { navigator.vibrate?.([300, 150, 300]); } catch (fel) { /* ofarligt */ }
+// Toner per ljud: [start, längd] i sekunder.
+export const LJUD = {
+  trippel: { namn: "Tre pip", toner: [[0, 0.22], [0.35, 0.22], [0.7, 0.22]] },
+  pip: { namn: "Ett pip", toner: [[0, 0.3]] },
+  signal: { namn: "Lång signal", toner: [[0, 1]] },
+  ingen: { namn: "Inget ljud", toner: [] },
+};
+
+export function signalera({ ljud: val = "trippel", vibration = true } = {}) {
+  if (vibration) try { navigator.vibrate?.([300, 150, 300]); } catch (fel) { /* ofarligt */ }
   if (!ljud) return;
-  ljud.resume().then(() => [0, 0.35, 0.7].forEach(start => {
+  ljud.resume().then(() => (LJUD[val] || LJUD.trippel).toner.forEach(([start, langd]) => {
     const ton = ljud.createOscillator();
     const styrka = ljud.createGain();
     ton.type = "square";
@@ -21,6 +29,6 @@ export function signalera() {
     styrka.gain.value = 0.5;
     ton.connect(styrka).connect(ljud.destination);
     ton.start(ljud.currentTime + start);
-    ton.stop(ljud.currentTime + start + 0.22);
+    ton.stop(ljud.currentTime + start + langd);
   })).catch(() => {});
 }
