@@ -18,14 +18,15 @@ export const LJUD = {
   ingen: { namn: "Inget ljud", toner: [] },
 };
 
-export function signalera({ ljud: val = "trippel", vibration = true } = {}) {
+// toner och frekvens (Hz) kan anges för ett eget ljud, annars gäller valet i LJUD.
+export function signalera({ ljud: val = "trippel", vibration = true, frekvens = 880, toner = (LJUD[val] || LJUD.trippel).toner } = {}) {
   if (vibration) try { navigator.vibrate?.([300, 150, 300]); } catch (fel) { /* ofarligt */ }
   if (!ljud) return;
-  ljud.resume().then(() => (LJUD[val] || LJUD.trippel).toner.forEach(([start, langd]) => {
+  ljud.resume().then(() => toner.forEach(([start, langd]) => {
     const ton = ljud.createOscillator();
     const styrka = ljud.createGain();
     ton.type = "square";
-    ton.frequency.value = 880;
+    ton.frequency.value = frekvens;
     styrka.gain.value = 0.5;
     ton.connect(styrka).connect(ljud.destination);
     ton.start(ljud.currentTime + start);
