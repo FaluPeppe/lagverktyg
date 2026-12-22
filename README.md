@@ -11,6 +11,8 @@ spelaruppgifter. Varje app sköter själv hämtning, sparande och skärmar.
 - `nedrakning.js`: nedräkning som går rätt även i bakgrunden.
 - `signal.js`: ljud och vibration.
 - `skarmvakt.js`: håller skärmen tänd.
+- `intervall.js`: intervallpass med löpning och vila.
+- `statistik.js`: perioder och summering av sparade matcher.
 
 Testa med `npm test`.
 
